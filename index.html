@@ -365,6 +365,15 @@ textarea{width:100%;min-height:110px;padding:8px;resize:vertical}
 .x.del:hover{color:var(--danger);background:var(--danger-soft)}
 .eq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .eq li,.eq-add{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:6px;align-items:center}
+.eq li{grid-template-columns:3.4em minmax(0,1fr) auto auto}
+.eq .wear{border:1px solid var(--line);background:transparent;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:600;color:var(--muted);white-space:nowrap;align-self:center}
+.eq .wear[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.eq .fx{grid-column:2/-1;margin-top:-2px}
+.eq .fx input{font-size:.8rem;color:var(--muted)}
+.gear-on{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gear-on .gchip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);font-size:.82rem}
+.gear-on .gchip b{font-weight:700}
+[data-skin="glade"] .gear-on .gchip{border-color:rgba(236,202,120,.45);background:rgba(236,202,120,.08)}
 .eq input,.eq-add input{padding:4px 7px;min-width:0;width:100%}
 .eq li{align-items:start}
 .eq textarea{min-height:0;resize:none;overflow:hidden;padding:4px 7px;line-height:1.35;display:block}
@@ -1379,6 +1388,7 @@ button.spill:hover{border-color:var(--accent)}
 
   <div id="tab-sheet">
   <section class="panel next-lv" id="next-lv" hidden aria-label="Next level"></section>
+  <div class="gear-on" id="gear-on" hidden aria-label="Worn gear"></div>
   <section class="vitals" aria-label="Core stats">
     <div class="vital" tabindex="0" data-tip="ac"><span class="label">Armor Class</span><span class="v" id="v-ac">14</span><small id="v-acs">Studded leather</small></div>
     <button class="vital click" id="v-init-btn" data-tip="init"><span class="label">Initiative</span><span class="v" id="v-init">+2</span><small>Click to roll</small></button>
@@ -1615,7 +1625,7 @@ button.spill:hover{border-color:var(--accent)}
 <script>
 (function(){
 const KEY='ash-sheet-v1';
-const APP_VERSION='2026-11-24.6';
+const APP_VERSION='2026-12-10.1';
 const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
 const SAVES=['wis','cha'];
 // Level. pv is a preview level that is never saved; lvl() is what every number on the sheet follows.
@@ -3411,7 +3421,7 @@ function renderCbAsh(){
     <div class="cb-ashb">
       <div class="cb-h"><b>Ash</b><span class="cb-hpn"><b>${S.hp}</b> / ${m}${S.temp?` <em>+${S.temp} temp</em>`:''}</span></div>
       <div class="cb-hp" role="img" aria-label="Hit points ${S.hp} of ${m}${S.temp?', '+S.temp+' temporary':''}" style="--seg:${m<=40?Math.max(3,100/m):100}%"><i class="${S.hp<=m/2?'low':''}" style="width:${S.hp/tot*100}%"></i>${S.temp?`<i class="t" style="left:${S.hp/tot*100}%;width:${S.temp/tot*100}%"></i>`:''}</div>
-      <div class="cb-row cb-stats"><span>AC ${acVal()}</span><span style="color:var(--k-mut)">SPD 30</span><span class="cb-row" style="gap:4px;margin-left:auto" id="cba-sl" aria-label="Pact slots: ${left} of ${n} ready"></span></div>
+      <div class="cb-row cb-stats"><span>AC ${acVal()}</span><span style="color:var(--k-mut)">SPD 30</span>${gearFx().map(x=>`<span style="color:var(--k-mut)">${esc(x)}</span>`).join('')}<span class="cb-row" style="gap:4px;margin-left:auto" id="cba-sl" aria-label="Pact slots: ${left} of ${n} ready"></span></div>
       ${S.conc?`<div class="cb-conc"><span></span>${hasInv('Eldritch Mind')?'<em>Mind · Adv</em>':''}<button type="button" class="cb-btn quiet" id="cba-drop">End</button></div>`:''}
       ${S.hp===0?`<div class="cb-row"><span class="cb-downchip">Down · death saves</span><button type="button" class="cb-btn quiet" id="cba-ds">Open sheet</button></div>`:''}
       <div class="cb-row"><input class="cb-hpin" id="cba-amt" type="number" inputmode="numeric" min="0" placeholder="HP" aria-label="Amount of damage or healing"><button type="button" class="cb-btn red" id="cba-dmg">Take hit</button><button type="button" class="cb-btn" id="cba-heal">Heal</button></div>
@@ -3735,11 +3745,29 @@ function renderEquip(){
     n.oninput=()=>{n.value=n.value.replace(/\n/g,' ');it.n=n.value;save();fitEquip()};
     n.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}};
     n.onchange=()=>{if(!n.value.trim())removeItem(it)};
-    li.append(q,n,delBtn(()=>removeItem(it)));
+    // worn gear and what it does: shown under the core stats while worn, so the bonus isn't forgotten
+    const wr=document.createElement('button');wr.type='button';wr.className='wear';wr.setAttribute('aria-pressed',String(!!it.worn));
+    wr.textContent=it.worn?'Worn':'In bag';wr.title=it.worn?'Worn or equipped: its effect shows under the core stats. Tap to put it back in the bag.':'Tap when Ash wears or equips it';
+    wr.onclick=()=>{it.worn=!it.worn;save();renderEquip();renderGear();if(it.worn&&!it.fx){const f=l.querySelector(`[data-fx="${S.equip.indexOf(it)}"]`);if(f)f.focus()}};
+    li.append(q,n,wr,delBtn(()=>removeItem(it)));
+    if(it.worn||it.fx){
+      const fx=document.createElement('div');fx.className='fx';
+      const fi=document.createElement('input');fi.value=it.fx||'';fi.placeholder='What it does, e.g. Darkvision 60 ft';fi.dataset.fx=S.equip.indexOf(it);fi.setAttribute('aria-label','Effect of '+it.n);
+      fi.oninput=()=>{it.fx=fi.value;save();renderGear()};
+      fx.appendChild(fi);li.appendChild(fx);
+    }
     l.appendChild(li);
   });
   requestAnimationFrame(fitEquip);
 }
+function renderGear(){
+  const w=$('gear-on'),on=S.equip.filter(it=>it.worn&&(it.fx||'').trim());
+  w.hidden=!on.length;w.innerHTML='';
+  if(!on.length)return;
+  const l=document.createElement('span');l.className='label';l.textContent='Worn';w.appendChild(l);
+  on.forEach(it=>{const c=document.createElement('span');c.className='gchip';c.innerHTML='<b></b><span></span>';c.querySelector('b').textContent=it.fx.trim();c.querySelector('span').textContent='· '+it.n;c.title=it.n+' (worn)';w.appendChild(c)});
+}
+const gearFx=()=>S.equip.filter(it=>it.worn&&(it.fx||'').trim()).map(it=>it.fx.trim());
 function fitEquip(){document.querySelectorAll('#eq-list textarea').forEach(t=>{t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+2+'px'})}
 window.addEventListener('resize',fitEquip);
 $('eq-form').addEventListener('submit',e=>{
@@ -4594,7 +4622,7 @@ function renderNextLv(){
   sg.steps.filter(([h])=>short[h]).forEach(([h])=>{const li=document.createElement('li');li.innerHTML='<b></b> ';li.querySelector('b').textContent=h+':';li.append(short[h]);box.querySelector('ul').appendChild(li)});
   const [go,hd]=box.querySelectorAll('button');go.onclick=()=>openLevelUp('up');hd.onclick=()=>{try{localStorage.setItem(KEY+'-nextlv',String(L+1))}catch(e){}renderNextLv()};
 }
-function renderAll(){renderNextLv();renderShape();levelSync();renderWeapons();renderLevel();renderClassFeats();renderOptions();renderGuide();renderPortrait();renderStory();renderJournal();renderEquip();renderHP();renderFx();renderAbil();renderSkills();renderVitals();renderAttacks();renderSpells();if(!$('tab-combat').hidden)renderCombat()}
+function renderAll(){renderNextLv();renderShape();renderGear();levelSync();renderWeapons();renderLevel();renderClassFeats();renderOptions();renderGuide();renderPortrait();renderStory();renderJournal();renderEquip();renderHP();renderFx();renderAbil();renderSkills();renderVitals();renderAttacks();renderSpells();if(!$('tab-combat').hidden)renderCombat()}
 /* ---------- class features panel ---------- */
 const BEFORE_KEY=KEY+'-before-level';
 // Keep a copy of the whole sheet from just before a level change, as a safety net.
