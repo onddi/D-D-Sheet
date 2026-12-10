@@ -66,6 +66,9 @@ input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1p
 .vital small{color:var(--muted);font-size:.75rem}
 .vital.click{cursor:pointer}
 .vital.click:hover{border-color:var(--accent)}
+.vital.insp .v{color:var(--muted)}
+.vital.insp.on .v{color:var(--accent)}
+[data-skin="glade"] .vital.insp.on .v{color:#ecca78;text-shadow:0 0 12px rgba(236,202,120,.55)}
 
 .grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,330px);gap:16px;align-items:start}
 @media (max-width:1040px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col3{grid-column:1/-1}}
@@ -1397,6 +1400,7 @@ button.spill:hover{border-color:var(--accent)}
     <div class="vital" tabindex="0" data-tip="pp"><span class="label">Passive Perc.</span><span class="v" id="v-pp">13</span><small>10 + Perception</small></div>
     <div class="vital" tabindex="0" data-tip="dc"><span class="label">Spell Save DC</span><span class="v" id="v-dc">13</span><small>8 + PB + CHA</small></div>
     <button class="vital click" id="v-sa-btn" data-tip="sa"><span class="label">Spell Attack</span><span class="v" id="v-sa">+5</span><small>Click to roll</small></button>
+    <button class="vital click insp" id="v-insp-btn" data-tip="insp" aria-pressed="false"><span class="label">Inspiration</span><span class="v" id="v-insp">—</span><small id="v-insps">Click when the DM gives it</small></button>
   </section>
 
   <div class="grid">
@@ -1625,7 +1629,7 @@ button.spill:hover{border-color:var(--accent)}
 <script>
 (function(){
 const KEY='ash-sheet-v1';
-const APP_VERSION='2026-12-10.1';
+const APP_VERSION='2026-12-10.2';
 const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
 const SAVES=['wis','cha'];
 // Level. pv is a preview level that is never saved; lvl() is what every number on the sheet follows.
@@ -1649,7 +1653,7 @@ const DEF_BUILD={cantrips:['Eldritch Blast','Minor Illusion'],prepared:['Hex','A
 const DEF_WEAPONS=[{n:'Dagger',die:'1d4',bonus:0,ab:'fin',type:'Piercing',note:'Finesse, light, thrown 20/60'}];
 const DEF_BOOK={cantrips:['Guidance','Shocking Grasp','Mage Hand'],rituals:['Find Familiar','Comprehend Languages']};
 const DEF_EQUIP=['Studded Leather Armor','Dagger','Arcane Focus (crystal, styled as charred bone)','Book of Shadows','Fine Clothes','Costume','Forgery Kit','Thieves’ Tools','Explorer’s Pack','Incense for Find Familiar (10 GP per casting)'].map(n=>({n:n,q:1}));
-const DEF={ab:{str:8,dex:14,con:14,int:10,wis:12,cha:17},prof:Object.assign({},DEFAULT_PROF),level:1,hp:10,temp:0,hd:1,slotsUsed:0,conc:null,aoa:false,hexOn:true,ds:{},fx:[],equip:DEF_EQUIP,weapons:DEF_WEAPONS,book:DEF_BOOK,build:DEF_BUILD,history:[],journal:{sessions:[],entries:[],ents:[],cur:null,view:'session'},gold:23,lang:'Common, (choose two)',notes:'',patronName:'Baba Yaga'};
+const DEF={ab:{str:8,dex:14,con:14,int:10,wis:12,cha:17},prof:Object.assign({},DEFAULT_PROF),level:1,hp:10,temp:0,hd:1,slotsUsed:0,conc:null,aoa:false,hexOn:true,ds:{},fx:[],equip:DEF_EQUIP,weapons:DEF_WEAPONS,book:DEF_BOOK,build:DEF_BUILD,history:[],journal:{sessions:[],entries:[],ents:[],cur:null,view:'session'},gold:23,lang:'Common, (choose two)',notes:'',patronName:'Baba Yaga',insp:false};
 const clone=o=>JSON.parse(JSON.stringify(o));
 // Fill in fields that saves from older versions of the sheet don't have yet.
 let JMIG=false; // set when an older journal was converted, so the original can be kept
@@ -1818,6 +1822,8 @@ function renderVitals(){
   $('v-pp').textContent=10+skillBonus('Perception','wis');
   $('v-dc').textContent=8+PB+mod('cha');
   $('v-sa').textContent=sg(spellAtk());
+  const ib=$('v-insp-btn');ib.classList.toggle('on',!!S.insp);ib.setAttribute('aria-pressed',S.insp?'true':'false');
+  $('v-insp').textContent=S.insp?'✦':'—';$('v-insps').textContent=S.insp?'Click when spent':'Click when the DM gives it';
   // keep the play guide's numbers in step with the sheet
   const g={dc:String(8+PB+mod('cha')),atk:sg(spellAtk()),con:sg(mod('con')),hd:'1d8'+sg(mod('con')),lvlhp:String(Math.max(1,5+mod('con'))),stealth:sg(skillBonus('Stealth','dex')),rituals:book().rituals.join(' and '),bookc:book().cantrips.join(', ')};
   document.querySelectorAll('[data-book]').forEach(el=>el.hidden=!inBook(el.dataset.book));
@@ -1826,6 +1832,7 @@ function renderVitals(){
 }
 $('v-init-btn').onclick=()=>d20('Initiative',mod('dex'));
 $('v-sa-btn').onclick=()=>d20('Spell attack',spellAtk());
+$('v-insp-btn').onclick=()=>{S.insp=!S.insp;save();renderVitals()};
 
 /* ---------- stat explanations (hover, keyboard focus or tap) ---------- */
 function tipContent(key){
@@ -1837,6 +1844,7 @@ function tipContent(key){
     case 'pb':{const lo=Math.floor((lvl()-1)/4)*4+1;return['Proficiency bonus',`Level ${lo}–${lo+3}: ${sg(PB)}`,'Every character at the same level has the same bonus, whatever their class. It rises with level: +3 at 5, +4 at 9, +5 at 13, +6 at 17. You add it to things Ash is trained in: proficient skills, Wis and Cha saves, tools, simple weapons and spells.'];}
     case 'pp':return['Passive Perception',`10 ${sg(wis)} Wis${percProf?' ${sg(PB)} proficiency (Skilled)':''} = ${10+skillBonus('Perception','wis')}`,'What Ash notices without rolling. The DM compares it to hidden things, like a trap or someone sneaking. Actively searching means rolling Perception instead.'];
     case 'dc':return['Spell Save DC',`8 ${sg(cha)} Cha ${sg(PB)} proficiency = ${8+PB+cha}`,'When a spell makes a creature resist, it rolls a saving throw and needs this number or higher. Charisma is the Warlock’s spellcasting ability.'];
+    case 'insp':return['Heroic Inspiration',S.insp?'Ash has it':'Ash doesn’t have it','The DM gives it for great play. Spend it to reroll any one die you just rolled and use the new result. You either have it or you don’t; it doesn’t stack, so if you get it again while holding it you can give it to an ally. Click to mark it gained or spent.'];
     case 'sa':return['Spell Attack',`${sg(cha)} Cha ${sg(PB)} proficiency = ${sg(spellAtk())}`,'Added to a d20 for spells that roll to hit, like Eldritch Blast and Shocking Grasp. Hit if the total meets the target’s AC. Click to roll.'];
   }
   return null;
