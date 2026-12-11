@@ -13,6 +13,7 @@
   --bg:#e9ecef; --surface:#f7f8f9; --sunk:#dfe3e7; --ink:#1a1e25; --muted:#5a6370; --line:#cdd3d9;
   --accent:#23705f; --accent-soft:#d3e8e2; --on-accent:#ffffff;
   --danger:#a33a3a; --danger-soft:#f3dcdc; --good:#2f6f3a; --warn:#8a5a10; --warn-soft:#f4e7cf;
+  --build:#6a4fb0; --build-soft:rgba(106,79,176,.08);
   --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -20,11 +21,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11141a; --surface:#191d25; --sunk:#0d1015; --ink:#e4e8ee; --muted:#939dab; --line:#2a313c;
   --accent:#5cc0a6; --accent-soft:#1d3a33; --on-accent:#0b1a16;
-  --danger:#e07a7a; --danger-soft:#3a1f22; --good:#7ccf8b; --warn:#e3b45e; --warn-soft:#3a2f1a; color-scheme:dark}}
+  --danger:#e07a7a; --danger-soft:#3a1f22; --good:#7ccf8b; --warn:#e3b45e; --warn-soft:#3a2f1a; --build:#b9a0f2; --build-soft:rgba(185,160,242,.1); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#11141a; --surface:#191d25; --sunk:#0d1015; --ink:#e4e8ee; --muted:#939dab; --line:#2a313c;
   --accent:#5cc0a6; --accent-soft:#1d3a33; --on-accent:#0b1a16;
-  --danger:#e07a7a; --danger-soft:#3a1f22; --good:#7ccf8b; --warn:#e3b45e; --warn-soft:#3a2f1a; color-scheme:dark}
+  --danger:#e07a7a; --danger-soft:#3a1f22; --good:#7ccf8b; --warn:#e3b45e; --warn-soft:#3a2f1a; --build:#b9a0f2; --build-soft:rgba(185,160,242,.1); color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -1012,6 +1013,7 @@ button.spill:hover{border-color:var(--accent)}
   --accent:#ecca78; --accent-soft:rgba(236,202,120,.12); --on-accent:#1b1406;
   --danger:#ef8396; --danger-soft:rgba(228,106,126,.16); --good:#93dd8c; --warn:#f0b56a; --warn-soft:rgba(240,181,106,.14);
   --lav:#cdb2ff; --rose:#ff9ecf; --gold:#ecca78; --leaf:#93dd8c;
+  --build:#cdb2ff; --build-soft:rgba(205,178,255,.09);
   --display:"Cinzel Decorative","Cinzel",Georgia,serif; --label:"Cinzel",Georgia,serif;
   --body:"Source Sans 3",system-ui,sans-serif; --mono:"Source Sans 3",system-ui,sans-serif;
   color-scheme:dark;
@@ -1198,6 +1200,25 @@ button.spill:hover{border-color:var(--accent)}
 .roll.fumble .r{color:var(--danger)}
 @keyframes pop{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.roll{animation:none}.hpbar .fill{transition:none}}
+/* From your build: a ✦ marks what Ash's features change; it opens a note saying what and where from */
+.fyb-mk{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid var(--build);color:var(--build);background:none;font:600 .7rem/1.55 var(--body);white-space:nowrap;vertical-align:middle;cursor:pointer;font-style:normal}
+span.fyb-mk{cursor:inherit}
+.fyb-mk[aria-expanded="true"]{background:var(--build-soft)}
+.fyb{display:flex;flex-direction:column;gap:5px;padding:8px 10px;margin:4px 0;border-radius:10px;border:1px solid var(--build);background:var(--build-soft);font-size:.88rem;line-height:1.42;text-align:left;font-style:normal}
+.fyb-h{font:700 .72rem/1.3 var(--body);color:var(--build);letter-spacing:.02em}
+.fyb p{margin:0}.fyb p b{color:var(--build)}.fyb-s{color:var(--muted);font-size:.78rem}
+.fyb-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fyb-opts div{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.fyb-opts span{font-size:.8rem;color:var(--muted)}
+.ab{position:relative}
+.ab .fyb-star{position:absolute;top:3px;right:6px;border:0;background:none;color:var(--build);font-size:.85rem;line-height:1;padding:3px;cursor:pointer}
+.ab.has-fyb{border-color:var(--build)}
+[data-skin="glade"] .ab.has-fyb{border-color:rgba(205,178,255,.55);box-shadow:0 0 12px rgba(205,178,255,.15)}
+#abil-fyb:empty{display:none}
+#abil-fyb{margin-top:8px}
+#attacks .fyb-row td{padding-top:0}
+#skills>.fyb{margin:2px 0 6px}
+@media (max-width:520px){.fyb-opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1666,7 +1687,7 @@ button.spill:hover{border-color:var(--accent)}
 <script>
 (function(){
 const KEY='ash-sheet-v1';
-const APP_VERSION='2026-12-11.1';
+const APP_VERSION='2026-12-11.2';
 const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
 const SAVES=['wis','cha'];
 // Level. pv is a preview level that is never saved; lvl() is what every number on the sheet follows.
@@ -1795,6 +1816,42 @@ function dmg(title,dice,flat,type,isSave){
 }
 
 /* ---------- abilities ---------- */
+/* ---------- from your build ---------- */
+// What Ash's features change about one thing on the sheet. key: 'save:con', 'skill:Deception', 'spell:Misty Step'.
+// short: the label on the ✦ chip. quiet: shown in the note but doesn't put a chip on the row by itself.
+const fybOpen=new Set();
+function buildNotes(key){
+  const out=[],N=(t,d,s,o)=>out.push(Object.assign({t,d,s},o||{}));
+  if(key==='save:con'&&hasInv('Eldritch Mind'))N('Eldritch Mind','Advantage on Constitution saves to keep concentrating on a spell. The Con save on the concentration card rolls it that way.','Invocation',{short:'Adv. to keep concentration'});
+  if(key==='skill:Deception'){N('Shapechanger','As an action, take a new face and voice. Pair it with Deception to pass as someone else.','Changeling',{short:'Shapechanger'});N('Forgery Kit','Fake papers to back up the lie. You’re proficient with it.','Charlatan',{quiet:true})}
+  if(key==='skill:Insight')N('Instincts','Your changeling upbringing makes you proficient: you read faces because you wear them. It also gives you Persuasion.','Changeling',{short:'Changeling'});
+  if(key.startsWith('spell:')){
+    const n=key.slice(6),sp=SPELL_DB[n]||{};
+    if(sp.sc==='beams'){
+      if(hasInv('Agonizing Blast'))N('Agonizing Blast',`${sg(mod('cha'))} damage on each beam that hits. Already in the damage roll.`,'Invocation',{short:'Agonizing'});
+      if(hexApplies())N('Hex is running','+1d6 necrotic on each beam that hits the cursed creature. Roll it with the damage.','Spell',{short:'Hex +1d6'});
+      if(hasInv('Repelling Blast'))N('Repelling Blast','Each beam that hits pushes a Large or smaller creature up to 10 ft straight away from you.','Invocation',{short:'Repelling'});
+      if(hasInv('Eldritch Spear'))N('Eldritch Spear',`Range +${30*lvl()} ft.`,'Invocation',{short:'Spear'});
+    }
+    if(sp.c&&hasInv('Eldritch Mind'))N('Eldritch Mind','Advantage on the Con save to keep it when you take damage.','Invocation',{short:'Eldritch Mind',quiet:n!=='Hex'});
+    if(n==='Misty Step'&&B().patron==='Archfey'&&lvl()>=3){const max=Math.max(1,mod('cha'));N('Steps of the Fey',`Cast it without a slot ${max} times per long rest (${cbFreeSteps()} left). Every time you cast it, free or not, pick one:`,'Archfey patron',{short:'Steps of the Fey',steps:true})}
+  }
+  return out;
+}
+const fybShort=notes=>notes.filter(x=>!x.quiet).map(x=>x.short).join(' · ');
+function fybEl(notes){
+  const dc=8+PB+mod('cha'),b=document.createElement('div');b.className='fyb';
+  b.innerHTML='<div class="fyb-h">✦ From your build</div>'+notes.map(x=>`<p><b>${esc(x.t)}.</b> ${esc(x.d)} <span class="fyb-s">· ${esc(x.s)}</span></p>`
+    +(x.steps?`<div class="fyb-opts"><div><b>Refreshing Step</b><span>You or a creature you can see within 10 ft gains 1d10 temp HP.</span></div><div><b>Taunting Step</b><span>Creatures within 5 ft of the space you left make a DC ${dc} Wis save or have Disadvantage on attacks against anyone but you until the start of your next turn.</span></div></div>`:'')).join('');
+  return b;
+}
+// a ✦ chip that opens or closes the note for key
+function fybBtn(key,notes,redraw){
+  const b=document.createElement('button');b.type='button';b.className='fyb-mk';const on=fybOpen.has(key);
+  b.setAttribute('aria-expanded',String(on));b.title=on?'Hide what your build changes':'What your build changes here';
+  b.textContent='✦ '+fybShort(notes);b.onclick=e=>{e.preventDefault();e.stopPropagation();on?fybOpen.delete(key):fybOpen.add(key);redraw()};
+  return b;
+}
 function renderAbil(){
   const w=$('abil');w.innerHTML='';
   AB.forEach(([k,name])=>{
@@ -1807,13 +1864,24 @@ function renderAbil(){
     box.querySelector('.mod').onclick=()=>d20(name+' check',mod(k));
     box.querySelector('.save').onclick=()=>d20(name+' save',mod(k)+(SAVES.includes(k)?PB:0));
     box.querySelector('input').onchange=e=>{const v=parseInt(e.target.value,10);if(v>0&&v<=30){S.ab[k]=v;save();renderAll()}};
+    const notes=buildNotes('save:'+k);
+    if(notes.length){
+      box.classList.add('has-fyb');const on=fybOpen.has('save:'+k);
+      const st=document.createElement('button');st.type='button';st.className='fyb-star';st.textContent='✦';
+      st.title=(on?'Hide':'Show')+' what your build changes: '+fybShort(notes);st.setAttribute('aria-label',st.title);st.setAttribute('aria-expanded',String(on));
+      st.onclick=()=>{on?fybOpen.delete('save:'+k):fybOpen.add('save:'+k);renderAbil()};box.appendChild(st);
+      const sv=box.querySelector('.save');sv.title+=' · '+fybShort(notes);
+    }
     w.appendChild(box);
   });
+  let x=$('abil-fyb');if(!x){x=document.createElement('div');x.id='abil-fyb';w.after(x)}x.innerHTML='';
+  AB.forEach(([k,name])=>{if(!fybOpen.has('save:'+k))return;const n=buildNotes('save:'+k);if(!n.length)return;const f=fybEl(n);f.querySelector('.fyb-h').textContent='✦ From your build · '+name+' save';x.appendChild(f)});
 }
 /* ---------- skills ---------- */
 function skillBonus(n,k){return mod(k)+(S.prof[n]?PB:0)}
 function renderSkills(){
   const w=$('skills');w.innerHTML='';
+  let all=false;try{all=localStorage.getItem(KEY+'-skall')==='1'}catch(e){}
   SKILLS.forEach(([n,k])=>{
     const r=document.createElement('div');const on=!!S.prof[n];r.className='row'+(on?'':' np');
     // The source label always comes from the build, so toggling never loses it.
@@ -1828,10 +1896,12 @@ function renderSkills(){
       save();renderAll();
     };
     r.querySelector('.rb').onclick=()=>d20(n,skillBonus(n,k));
+    const notes=buildNotes('skill:'+n);
+    if(notes.length)r.children[1].appendChild(fybBtn('skill:'+n,notes,renderSkills));
     w.appendChild(r);
+    if(notes.length&&fybOpen.has('skill:'+n)&&(on||all))w.appendChild(fybEl(notes));
   });
   // only proficient skills show until you ask for the rest (remembered per browser)
-  let all=false;try{all=localStorage.getItem(KEY+'-skall')==='1'}catch(e){}
   w.classList.toggle('all',all);
   const more=document.createElement('button');more.type='button';more.className='skills-more';
   more.textContent=all?'Show proficient only':`Show all ${SKILLS.length} skills`;
@@ -2065,12 +2135,15 @@ function renderAttacks(){
     const ty=(a.type||'damage').toLowerCase()+(hexApplies()&&!a.save?' · hex':'');
     tr.innerHTML=`<td><strong></strong><span class="note"></span></td><td>${a.save?`<span class="rb"><b>DC ${dc}</b><small>${a.save}</small></span>`:`<button class="rb"><b>${sg(a.hit)}</b><small>to hit</small></button>`}</td><td><button class="rb"><b>${dl(a.dice)}</b><small>${esc(ty)}</small></button>${a.alt?` <button class="rb"><b>${dl(a.alt.dice)}</b><small>${esc(a.alt.label)}</small></button>`:''}</td>`;
     tr.querySelector('strong').textContent=a.n;tr.querySelector('.note').textContent=a.note;
-    if(a.boost){const bz=document.createElement('span');bz.className='boost';bz.title=`Agonizing Blast: ${sg(a.flat)} damage on each beam`;bz.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 14.5 6.4 8.3 2 7l4.4-1.3z"/></svg>Agonizing Blast '+sg(a.flat);tr.querySelector('.note').after(bz)}
+    const an=SPELL_DB[a.n]?buildNotes('spell:'+a.n):[];
+    if(fybShort(an))tr.querySelector('.note').after(fybBtn('atk:'+a.n,an,renderAttacks));
+    if(a.boost&&!an.length){const bz=document.createElement('span');bz.className='boost';bz.title=`Agonizing Blast: ${sg(a.flat)} damage on each beam`;bz.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 14.5 6.4 8.3 2 7l4.4-1.3z"/></svg>Agonizing Blast '+sg(a.flat);tr.querySelector('.note').after(bz)}
     const bs=[...tr.querySelectorAll('.rb')];
     if(!a.save)bs.shift().onclick=()=>attackRoll(a.n,a.hit,a.beams);
     bs[0].onclick=()=>dmg(a.n,a.dice,a.flat,a.type,!!a.save);
     if(a.alt)bs[1].onclick=()=>dmg(a.n,a.alt.dice,0,a.type,!!a.save);
     tb.appendChild(tr);
+    if(fybShort(an)&&fybOpen.has('atk:'+a.n)){const fr=document.createElement('tr');fr.className='fyb-row';const td=document.createElement('td');td.colSpan=3;td.appendChild(fybEl(an));fr.appendChild(td);tb.appendChild(fr)}
   });
   $('hex-row').hidden=S.conc!=='Hex';
   $('hex-on').checked=S.hexOn!==false;
@@ -2430,24 +2503,23 @@ document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>advance(+b.data
 function renderSpells(){
   const w=$('spells');const open=new Set([...w.querySelectorAll('details[open]')].map(x=>x.dataset.n));w.innerHTML='';
   const dc=8+PB+mod('cha');
-  const SPARK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 14.5 6.4 8.3 2 7l4.4-1.3z"/></svg>';
   const WAND='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 10 6" stroke-width="1.6" stroke-linecap="round"/><path class="f" d="M11 1l.8 2.2L14 4l-2.2.8L11 7l-.8-2.2L8 4l2.2-.8Z"/></svg>';
   spellList().forEach(sp=>{
     if(sp.g){const h=document.createElement('div');h.className='label group-title';h.textContent=sp.g;w.appendChild(h);return}
     const el=document.createElement('details');el.className='spell';el.dataset.n=sp.n;if(open.has(sp.n))el.open=true;
-    const tags=(agon(sp)?`<span class="boost" title="Agonizing Blast: ${sg(agon(sp))} damage on each beam" aria-label="Agonizing Blast ${sg(agon(sp))}">${SPARK}Agonizing Blast ${sg(agon(sp))}</span>`:'')
-      +(sp.sc==='beams'&&hasInv('Repelling Blast')?'<span class="tag on" title="Each beam that hits pushes the target 10 ft">Repelling</span>':'')
-      +(sp.sc==='beams'&&hasInv('Eldritch Spear')?'<span class="tag on" title="Eldritch Spear extends the range">Spear</span>':'');
+    // build features (Agonizing Blast, Steps of the Fey, ...) go in the From your build note, not as tags
+    const tags='',notes=buildNotes('spell:'+sp.n),fs=fybShort(notes);
     const fxTxt=SPELL_FX[sp.n];
     // One compact row: when you cast it, the name, the number that matters, the range. Open it for the full spell.
     const parts=fillText(sp,sp.m).split(' · '),tm=parts[0]||'',rg=parts[1]||'',du=parts.slice(2).join(' · ');
     const tb=sp.ritual?['Rit','rit','Ritual: 10 extra minutes, no slot']:/^bonus/i.test(tm)?['BA','ba','Bonus Action']:/^reaction/i.test(tm)?['R','r','Reaction']:/^action/i.test(tm)?['A','a','Action']:[tm.replace(/^(\d+) (h|m)\w*$/,'$1$2'),'long',tm];
     const cMark=sp.c?`<i class="cc" title="Concentration${hasInv('Eldritch Mind')?'. Eldritch Mind gives your saves to keep it Advantage.':''}" aria-label="Concentration">C</i>`:'';
-    el.innerHTML=`<summary><span class="tb tb-${tb[1]}" title="${esc(tb[2])}">${esc(tb[0])}</span><span class="nm">${sp.n}${cMark}<span class="st"></span></span><span class="kv"></span><span class="rg"></span></summary>`
+    el.innerHTML=`<summary><span class="tb tb-${tb[1]}" title="${esc(tb[2])}">${esc(tb[0])}</span><span class="nm">${sp.n}${cMark}${fs?`<span class="fyb-mk" title="${esc('From your build: '+fs+'. Open the spell to see how.')}">✦${(sp.n+fs).length<=22?' '+esc(fs):''}</span>`:''}<span class="st"></span></span><span class="kv"></span><span class="rg"></span></summary>`
       +`<div class="body"><div class="dm"></div>${tags||fxTxt?`<p class="sp-ef">${tags}${fxTxt?fxHtml(sp,fxTxt):''}</p>`:''}<div class="acts"></div><p class="tx"></p></div>`;
     el.querySelector('.rg').textContent=rg;
     const dm=el.querySelector('.dm');
     [['Casting time',sp.ritual?tm+', or +10 min as a ritual':tm],['Range',rg],['Duration',du],['Components',SPELL_COMP[sp.n]||''],['Prepared',sp.patron?`Patron spell from ${patronLabel()}, always prepared`:'']].forEach(([l,v])=>{if(!v)return;const c=document.createElement('div');c.innerHTML='<small></small><span></span>';c.firstChild.textContent=l;c.lastChild.textContent=v;dm.appendChild(c)});
+    if(notes.length)dm.after(fybEl(notes));
     el.querySelector('.tx').textContent=fillText(sp,sp.t,true);
     const gr=growthEl(sp.n);if(gr)el.querySelector('.body').appendChild(gr);
     const kv=el.querySelector('.kv'),setKv=(a,b)=>{kv.innerHTML=`<i>${a}</i> ${b}`};
