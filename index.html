@@ -956,6 +956,42 @@ button.spill:hover{border-color:var(--accent)}
 .wand span{font-size:.72rem;font-weight:600}
 .wand:hover{border-color:var(--accent);background:var(--accent-soft)}
 .wand.free{border-color:var(--good);color:var(--good)}
+/* compact spell list: one row per spell, open for the full spell */
+.sp-key{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+.sp-key span{display:inline-flex;align-items:center;gap:5px}
+.sp-key .tb{display:inline-block;width:26px;font-style:normal}.sp-key .cc{margin:0}
+#spells .spell{border:0;border-top:1px solid var(--line);border-radius:6px;background:none}
+#spells .spell summary{grid-template-columns:30px minmax(0,1fr) auto 50px;gap:8px;padding:6px 6px;align-items:center}
+#spells .spell summary:hover{background:var(--accent-soft)}
+#spells .spell[open]{border:1px solid var(--accent);background:var(--surface);margin:4px 0}
+#spells .spell.on:not([open]) summary .nm{color:var(--accent)}
+#spells .tb,.sp-key .tb{font-size:.68rem;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 0;color:var(--muted);white-space:nowrap;overflow:hidden}
+#spells .tb-ba,.sp-key .tb-ba{color:#b07a12;border-color:#d9b56a}#spells .tb-r,.sp-key .tb-r{color:#b4455a;border-color:#e3a3af}#spells .tb-rit,.sp-key .tb-rit{color:#3f7d3c;border-color:#9fcf9c}
+#spells .spell .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#spells .cc,.sp-key .cc{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:.58rem;font-style:normal;font-weight:700;vertical-align:2px;font-family:var(--body,inherit)}
+#spells .ptag{margin-left:6px;font-size:.7rem;font-weight:400;color:var(--muted);font-family:var(--body,inherit);letter-spacing:0}
+#spells .st{margin-left:6px;font-size:.72rem;font-weight:700;color:#3f7d3c;font-family:var(--body,inherit);letter-spacing:0}
+#spells .kv{white-space:nowrap;font-size:.86rem}#spells .kv i{font-style:normal;font-weight:700;color:var(--accent)}
+#spells .rg{font-size:.78rem;color:var(--muted);text-align:right;white-space:nowrap}
+#spells .spell .body{padding:2px 10px 12px;max-width:none;display:flex;flex-direction:column;gap:9px}
+#spells .dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+#spells .dm div{display:flex;flex-direction:column}#spells .dm small{font-size:.72rem;color:var(--muted)}#spells .dm span{font-size:.86rem}
+#spells .spell .sp-ef{margin:0}
+#spells .spell .acts{grid-row:auto;grid-column:auto;justify-content:flex-start;flex-wrap:wrap}
+#spells .spell .tx{margin:0;line-height:1.45}
+#spells .wand span{font-size:.78rem;font-weight:600}
+[data-skin="glade"] #spells .spell{border-top-color:rgba(255,255,255,.05);border-radius:6px}
+[data-skin="glade"] #spells .spell summary:hover{background:rgba(255,255,255,.035)}
+[data-skin="glade"] #spells .spell[open]{border:1px solid rgba(236,202,120,.38);border-radius:14px 4px 14px 4px;background:linear-gradient(180deg,rgba(236,202,120,.075),rgba(255,255,255,.015))}
+[data-skin="glade"] #spells .spell.on{box-shadow:none}
+[data-skin="glade"] #spells .spell.on:not([open]) summary .nm{color:#ecdfff}
+[data-skin="glade"] #spells .spell .nm{font-size:.98rem}
+[data-skin="glade"] #spells .tb-ba,.sp-key .tb-ba{color:var(--gold);border-color:rgba(236,202,120,.4)}[data-skin="glade"] #spells .tb-r,.sp-key .tb-r{color:#e89aa4;border-color:rgba(232,154,164,.4)}[data-skin="glade"] #spells .tb-rit,.sp-key .tb-rit{color:#8fd18c;border-color:rgba(143,209,140,.35)}
+[data-skin="glade"] #spells .cc,.sp-key .cc{border-color:var(--lav);color:var(--lav)}
+[data-skin="glade"] #spells .st{color:#8fd18c}
+[data-skin="glade"] #spells .kv{color:#f3ecd8}[data-skin="glade"] #spells .kv i{color:var(--gold)}
+[data-skin="glade"] #spells .dm span{color:#f3ecd8}
+[data-skin="glade"] #spells .spell .tx{color:#d9d4c4}
 .slotbtn{border:0;background:none;color:var(--muted);font-size:.72rem;text-decoration:underline;padding:0 2px}
 
 /* the active concentration spell */
@@ -1547,6 +1583,7 @@ button.spill:hover{border-color:var(--accent)}
           <div class="conc-acts"><button class="btn small" id="conc-save">Con save</button><span class="boost" id="conc-em" title="Eldritch Mind: Constitution saves to keep Concentration roll twice and keep the higher" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4 1.3-4.4 1.3L8 14.5 6.4 8.3 2 7l4.4-1.3z"/></svg>Eldritch Mind · Advantage</span><button class="btn small" id="conc-drop" hidden>End</button></div>
         </div>
         <div class="spells" id="spells"></div>
+        <p class="sp-key fine" aria-label="Key"><span><i class="tb">A</i>action</span><span><i class="tb tb-ba">BA</i>bonus action</span><span><i class="tb tb-r">R</i>reaction</span><span><i class="tb tb-rit">Rit</i>ritual, no slot</span><span><i class="cc">C</i>concentration</span> · tap a spell for the details</p>
       </section>
       <section class="panel fxbar" id="fx-panel" aria-label="Active effects" hidden>
         <div class="panel-head">
@@ -1629,7 +1666,7 @@ button.spill:hover{border-color:var(--accent)}
 <script>
 (function(){
 const KEY='ash-sheet-v1';
-const APP_VERSION='2026-12-10.2';
+const APP_VERSION='2026-12-11.1';
 const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
 const SAVES=['wis','cha'];
 // Level. pv is a preview level that is never saved; lvl() is what every number on the sheet follows.
@@ -2228,6 +2265,8 @@ const SPELL_KEY={
  'Lesser Restoration':['1','condition'],'Protection from Evil and Good':['10 min','lasts'],'Speak with Animals':['10 min','lasts'],
  'Illusory Script':['10 days','lasts'],'Shillelagh':['{shd}','die']
 };
+// Components for the spells Ash is likely to have; others just leave the line out.
+const SPELL_COMP={'Eldritch Blast':'V, S','Shocking Grasp':'V, S','Minor Illusion':'S, M (a bit of fleece)','Guidance':'V, S','Mage Hand':'V, S','Hex':'V, S, M (a petrified newt eye)','Armor of Agathys':'V, S, M (a shard of blue glass)','Hellish Rebuke':'V, S','Faerie Fire':'V','Sleep':'V, S, M (sand or rose petals)','Mirror Image':'V, S','Misty Step':'V','Calm Emotions':'V, S','Phantasmal Force':'V, S, M (a bit of fleece)','Find Familiar':'V, S, M (10 GP of incense, used up)','Comprehend Languages':'V, S, M (soot and salt)','Detect Magic':'V, S','Alarm':'V, S, M (a bell and silver wire)','Unseen Servant':'V, S, M (string and wood)','Identify':'V, S, M (a 100 GP pearl)','Speak with Animals':'V, S','Prestidigitation':'V, S','Light':'V, M (a firefly or phosphorescent moss)','Message':'S, M (copper wire)','Friends':'S, M (makeup)','Mind Sliver':'V','Toll the Dead':'V, S','Vicious Mockery':'V','Chill Touch':'V, S','Blade Ward':'V, S','Resistance':'V, S','Spare the Dying':'V, S','Thaumaturgy':'V','Mending':'V, S, M (two lodestones)','Dancing Lights':'V, S, M (a bit of phosphorus)','Darkness':'V, M (bat fur and coal)','Invisibility':'V, S, M (an eyelash in gum arabic)','Spider Climb':'V, S, M (a drop of bitumen and a spider)','Cure Wounds':'V, S','Command':'V','Burning Hands':'V, S','Scorching Ray':'V, S','Suggestion':'V, M (a drop of honey)'};
 // *word* becomes highlighted text; everything else is escaped.
 function fxHtml(sp,str){return esc(fillText(sp,str)).replace(/\*([^*]+)\*/g,'<b class="kw">$1</b>')}
 // Spells each patron always prepares from Warlock level 3 (higher-level patron spells aren't on the sheet yet).
@@ -2396,32 +2435,43 @@ function renderSpells(){
   spellList().forEach(sp=>{
     if(sp.g){const h=document.createElement('div');h.className='label group-title';h.textContent=sp.g;w.appendChild(h);return}
     const el=document.createElement('details');el.className='spell';el.dataset.n=sp.n;if(open.has(sp.n))el.open=true;
-    const tags=(sp.c?`<span class="tag c"${hasInv('Eldritch Mind')?' title="Concentration. Eldritch Mind gives your saves to keep it Advantage."':''}>Conc.</span>`:'')+(sp.ritual?'<span class="tag">Ritual</span>':'')+(sp.patron?'<span class="tag">Patron</span>':'')
-      +(agon(sp)?`<span class="boost" title="Agonizing Blast: ${sg(agon(sp))} damage on each beam" aria-label="Agonizing Blast ${sg(agon(sp))}">${SPARK}Agonizing Blast ${sg(agon(sp))}</span>`:'')
+    const tags=(agon(sp)?`<span class="boost" title="Agonizing Blast: ${sg(agon(sp))} damage on each beam" aria-label="Agonizing Blast ${sg(agon(sp))}">${SPARK}Agonizing Blast ${sg(agon(sp))}</span>`:'')
       +(sp.sc==='beams'&&hasInv('Repelling Blast')?'<span class="tag on" title="Each beam that hits pushes the target 10 ft">Repelling</span>':'')
       +(sp.sc==='beams'&&hasInv('Eldritch Spear')?'<span class="tag on" title="Eldritch Spear extends the range">Spear</span>':'');
     const fxTxt=SPELL_FX[sp.n];
-    el.innerHTML=`<summary><span class="sp-main"><span class="nm">${sp.n}${tags}</span>${fxTxt?`<span class="sp-ef">${fxHtml(sp,fxTxt)}</span>`:''}<span class="meta"></span></span><span class="acts"></span></summary><div class="body"><p></p></div>`;
-    el.querySelector('.body p').textContent=fillText(sp,sp.t,true);el.querySelector('.meta').textContent=fillText(sp,sp.m);
+    // One compact row: when you cast it, the name, the number that matters, the range. Open it for the full spell.
+    const parts=fillText(sp,sp.m).split(' · '),tm=parts[0]||'',rg=parts[1]||'',du=parts.slice(2).join(' · ');
+    const tb=sp.ritual?['Rit','rit','Ritual: 10 extra minutes, no slot']:/^bonus/i.test(tm)?['BA','ba','Bonus Action']:/^reaction/i.test(tm)?['R','r','Reaction']:/^action/i.test(tm)?['A','a','Action']:[tm.replace(/^(\d+) (h|m)\w*$/,'$1$2'),'long',tm];
+    const cMark=sp.c?`<i class="cc" title="Concentration${hasInv('Eldritch Mind')?'. Eldritch Mind gives your saves to keep it Advantage.':''}" aria-label="Concentration">C</i>`:'';
+    el.innerHTML=`<summary><span class="tb tb-${tb[1]}" title="${esc(tb[2])}">${esc(tb[0])}</span><span class="nm">${sp.n}${cMark}<span class="st"></span></span><span class="kv"></span><span class="rg"></span></summary>`
+      +`<div class="body"><div class="dm"></div>${tags||fxTxt?`<p class="sp-ef">${tags}${fxTxt?fxHtml(sp,fxTxt):''}</p>`:''}<div class="acts"></div><p class="tx"></p></div>`;
+    el.querySelector('.rg').textContent=rg;
+    const dm=el.querySelector('.dm');
+    [['Casting time',sp.ritual?tm+', or +10 min as a ritual':tm],['Range',rg],['Duration',du],['Components',SPELL_COMP[sp.n]||''],['Prepared',sp.patron?`Patron spell from ${patronLabel()}, always prepared`:'']].forEach(([l,v])=>{if(!v)return;const c=document.createElement('div');c.innerHTML='<small></small><span></span>';c.firstChild.textContent=l;c.lastChild.textContent=v;dm.appendChild(c)});
+    el.querySelector('.tx').textContent=fillText(sp,sp.t,true);
     const gr=growthEl(sp.n);if(gr)el.querySelector('.body').appendChild(gr);
+    const kv=el.querySelector('.kv'),setKv=(a,b)=>{kv.innerHTML=`<i>${a}</i> ${b}`};
     const acts=el.querySelector('.acts');
     // a pill shows the number to read out; when it's a roll, tapping it rolls
     const pill=(big,small,fn,cls,title)=>{const b=document.createElement(fn?'button':'span');if(fn)b.type='button';b.className='spill'+(cls?' '+cls:'');b.innerHTML=`<b>${big}</b><small>${small}</small>`;if(title)b.title=title;if(fn)b.onclick=e=>{e.preventDefault();fn()};acts.appendChild(b);return b};
     const wand=(title,fn,label)=>{const b=document.createElement('button');b.type='button';b.className='wand';b.title=title;b.setAttribute('aria-label',title);b.innerHTML=WAND+(label?`<span>${label}</span>`:'');b.onclick=e=>{e.preventDefault();fn()};acts.appendChild(b);return b};
     const ar=atkRow(sp);
     if(ar){
-      if(ar.save)pill('DC '+dc,ar.save,()=>toast(sp.n,`The target makes a ${ar.save} save against DC ${dc}.`,'DC'),'dc');
-      else if(ar.hit!=null)pill(sg(ar.hit),ar.beams>1?`to hit ×${ar.beams}`:'to hit',()=>attackRoll(sp.n,ar.hit,ar.beams),'hit','Roll the attack');
+      const dmgShort=diceStr(ar.dice)+(ar.flat?sg(ar.flat):'');
+      if(ar.save){pill('DC '+dc,ar.save,()=>toast(sp.n,`The target makes a ${ar.save} save against DC ${dc}.`,'DC'),'dc');setKv('DC '+dc,esc(ar.save.slice(0,3))+' · '+dmgShort)}
+      else if(ar.hit!=null){setKv(sg(ar.hit)+(ar.beams>1?' ×'+ar.beams:''),dmgShort);pill(sg(ar.hit),ar.beams>1?`to hit ×${ar.beams}`:'to hit',()=>attackRoll(sp.n,ar.hit,ar.beams),'hit','Roll the attack')}
       const dmgTxt=diceStr(ar.dice)+(ar.flat?(agon(sp)?`<i class="ag">${sg(ar.flat)}</i>`:sg(ar.flat)):'')+(hexApplies()&&!ar.save?' <i class="hx">+1d6</i>':'');
       pill(dmgTxt,(ar.type||'damage').toLowerCase()+(ar.beams>1?' each':''),()=>dmg(sp.n,ar.dice,ar.flat,ar.type,!!ar.save),'dmg','Roll the damage');
       if(ar.alt)pill(diceStr(ar.alt.dice),ar.alt.label,()=>dmg(sp.n,ar.alt.dice,0,ar.type,!!ar.save),'dmg');
     }else if(sp.heal){
       const x=scaled(sp)[0];
+      setKv(`${x[0]}d${x[1]}${sg(mod('cha'))}`,'healing');
       pill(`${x[0]}d${x[1]}${sg(mod('cha'))}`,'healing',()=>{const r=[];for(let i=0;i<x[0];i++)r.push(d(x[1]));const t=r.reduce((a,b)=>a+b,0)+mod('cha');toast(sp.n+' healing',`${x[0]}d${x[1]} [${r.join(',')}] ${sg(mod('cha'))}`,'+'+t)},'dmg','Roll the healing');
     }else if(sp.save){
+      setKv('DC '+dc,esc(sp.save.charAt(0).toUpperCase()+sp.save.slice(1,3)));
       pill('DC '+dc,sp.save.slice(0,3),()=>toast(sp.n,`The target makes a ${sp.save.charAt(0).toUpperCase()+sp.save.slice(1)} save against DC ${dc}.`,'DC'),'dc');
     }else if(SPELL_KEY[sp.n]){
-      const [a,b]=SPELL_KEY[sp.n];pill(esc(fillText(sp,a)),fillText(sp,b));
+      const [a,b]=SPELL_KEY[sp.n];pill(esc(fillText(sp,a)),fillText(sp,b));setKv(esc(fillText(sp,a)),esc(fillText(sp,b)));
     }
     const run=fxList().find(f=>f.n===sp.n)||(sp.c&&S.conc===sp.n);
     const free=sp.n==='Misty Step'&&typeof cbFreeSteps==='function'?cbFreeSteps():0;
@@ -2431,11 +2481,13 @@ function renderSpells(){
       b.innerHTML=`<b>${fx&&fx.lasting?'Here':'Active'}</b><small>${fx&&!fx.lasting&&fx.left!=null?fmtLeft(fx.left)+' left':'running'}</small>`;
       b.onclick=e=>{e.preventDefault();toast(sp.n+' is active',sp.n==='Hex'?'To curse a new target after this one drops, use a Bonus Action. No slot needed.':'End it under Active effects if you want to cast it again.','✦')};
       acts.appendChild(b);el.classList.add('on');
+      el.querySelector('.st').textContent=fx&&fx.lasting?'here':'active';
     }
-    else if(free)wand(`Free Misty Step (Steps of the Fey): ${free} left`,()=>{S.pt=S.pt||{};S.pt.steps=(S.pt.steps||0)+1;save();renderAll();toast('Steps of the Fey','Misty Step without a slot. Refreshing Step: an ally gains 1d10 temp HP. Taunting Step: creatures near where you left have Disadvantage on attacks against others.','✦')},free+' free').classList.add('free');
+    if(!run&&free)el.querySelector('.st').textContent=free+' free';
+    if(run);else if(free)wand(`Free Misty Step (Steps of the Fey): ${free} left`,()=>{S.pt=S.pt||{};S.pt.steps=(S.pt.steps||0)+1;save();renderAll();toast('Steps of the Fey','Misty Step without a slot. Refreshing Step: an ally gains 1d10 temp HP. Taunting Step: creatures near where you left have Disadvantage on attacks against others.','✦')},free+' free').classList.add('free');
     else if(sp.ritual){wand('Cast as a ritual: 10 extra minutes, no slot',()=>cast(sp,true),'ritual');const b=document.createElement('button');b.type='button';b.className='slotbtn';b.textContent='slot';b.title='Cast it now with a pact slot';b.onclick=e=>{e.preventDefault();cast(sp)};acts.appendChild(b)}
     // spells of level 1+ spend a slot through Cast; cantrips only need it when they start a lasting effect
-    else if(sp.lvl>=1||sp.c||sp.dur||sp.lasting)wand(sp.lvl>=1?`Cast ${sp.n} (uses a pact slot)`:`Cast ${sp.n}`,()=>cast(sp));
+    else if(sp.lvl>=1||sp.c||sp.dur||sp.lasting)wand(sp.lvl>=1?`Cast ${sp.n} (uses a pact slot)`:`Cast ${sp.n}`,()=>cast(sp),sp.lvl>=1?'Cast · uses a slot':'Cast');
     w.appendChild(el);
   });
   renderSlots();
