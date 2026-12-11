@@ -961,38 +961,58 @@ button.spill:hover{border-color:var(--accent)}
 .sp-key{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 .sp-key span{display:inline-flex;align-items:center;gap:5px}
 .sp-key .tb{display:inline-block;width:26px;font-style:normal}.sp-key .cc{margin:0}
-#spells .spell{border:0;border-top:1px solid var(--line);border-radius:6px;background:none}
-#spells .spell summary{grid-template-columns:30px minmax(0,1fr) auto 50px;gap:8px;padding:6px 6px;align-items:center}
-#spells .spell summary:hover{background:var(--accent-soft)}
-#spells .spell[open]{border:1px solid var(--accent);background:var(--surface);margin:4px 0}
-#spells .spell.on:not([open]) summary .nm{color:var(--accent)}
-#spells .tb,.sp-key .tb{font-size:.68rem;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 0;color:var(--muted);white-space:nowrap;overflow:hidden}
-#spells .tb-ba,.sp-key .tb-ba{color:#b07a12;border-color:#d9b56a}#spells .tb-r,.sp-key .tb-r{color:#b4455a;border-color:#e3a3af}#spells .tb-rit,.sp-key .tb-rit{color:#3f7d3c;border-color:#9fcf9c}
-#spells .spell .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#spells .spell,
+#cls-feats .spell{border:0;border-top:1px solid var(--line);border-radius:6px;background:none}
+#spells .spell summary,
+#cls-feats .spell summary{grid-template-columns:30px minmax(0,1fr) auto 50px;gap:8px;padding:6px 6px;align-items:center}
+#spells .spell summary:hover,
+#cls-feats .spell summary:hover{background:var(--accent-soft)}
+#spells .spell[open],
+#cls-feats .spell[open]{border:1px solid var(--accent);background:var(--surface);margin:4px 0}
+#spells .spell.on:not([open]) summary .nm,
+#cls-feats .spell.on:not([open]) summary .nm{color:var(--accent)}
+#spells .tb,.sp-key .tb,
+#cls-feats .tb{font-size:.68rem;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:5px;padding:1px 0;color:var(--muted);white-space:nowrap;overflow:hidden}
+#spells .tb-ba,.sp-key .tb-ba,
+#cls-feats .tb-ba{color:#b07a12;border-color:#d9b56a}#spells .tb-r,.sp-key .tb-r,#cls-feats .tb-r{color:#b4455a;border-color:#e3a3af}#spells .tb-rit,.sp-key .tb-rit,#cls-feats .tb-rit{color:#3f7d3c;border-color:#9fcf9c}
+#spells .spell .nm,
+#cls-feats .spell .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #spells .cc,.sp-key .cc{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:.58rem;font-style:normal;font-weight:700;vertical-align:2px;font-family:var(--body,inherit)}
 #spells .ptag{margin-left:6px;font-size:.7rem;font-weight:400;color:var(--muted);font-family:var(--body,inherit);letter-spacing:0}
 #spells .st{margin-left:6px;font-size:.72rem;font-weight:700;color:#3f7d3c;font-family:var(--body,inherit);letter-spacing:0}
 #spells .kv{white-space:nowrap;font-size:.86rem}#spells .kv i{font-style:normal;font-weight:700;color:var(--accent)}
 #spells .rg{font-size:.78rem;color:var(--muted);text-align:right;white-space:nowrap}
-#spells .spell .body{padding:2px 10px 12px;max-width:none;display:flex;flex-direction:column;gap:9px}
+#spells .spell .body,
+#cls-feats .spell .body{padding:2px 10px 12px;max-width:none;display:flex;flex-direction:column;gap:9px}
 #spells .dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
 #spells .dm div{display:flex;flex-direction:column}#spells .dm small{font-size:.72rem;color:var(--muted)}#spells .dm span{font-size:.86rem}
-#spells .spell .sp-ef{margin:0}
-#spells .spell .acts{grid-row:auto;grid-column:auto;justify-content:flex-start;flex-wrap:wrap}
-#spells .spell .tx{margin:0;line-height:1.45}
+#spells .spell .sp-ef,
+#cls-feats .spell .sp-ef{margin:0}
+#spells .spell .acts,
+#cls-feats .spell .acts{grid-row:auto;grid-column:auto;justify-content:flex-start;flex-wrap:wrap}
+#spells .spell .tx,
+#cls-feats .spell .tx{margin:0;line-height:1.45}
 #spells .wand span{font-size:.78rem;font-weight:600}
-[data-skin="glade"] #spells .spell{border-top-color:rgba(255,255,255,.05);border-radius:6px}
-[data-skin="glade"] #spells .spell summary:hover{background:rgba(255,255,255,.035)}
-[data-skin="glade"] #spells .spell[open]{border:1px solid rgba(236,202,120,.38);border-radius:14px 4px 14px 4px;background:linear-gradient(180deg,rgba(236,202,120,.075),rgba(255,255,255,.015))}
-[data-skin="glade"] #spells .spell.on{box-shadow:none}
-[data-skin="glade"] #spells .spell.on:not([open]) summary .nm{color:#ecdfff}
-[data-skin="glade"] #spells .spell .nm{font-size:.98rem}
-[data-skin="glade"] #spells .tb-ba,.sp-key .tb-ba{color:var(--gold);border-color:rgba(236,202,120,.4)}[data-skin="glade"] #spells .tb-r,.sp-key .tb-r{color:#e89aa4;border-color:rgba(232,154,164,.4)}[data-skin="glade"] #spells .tb-rit,.sp-key .tb-rit{color:#8fd18c;border-color:rgba(143,209,140,.35)}
+[data-skin="glade"] #spells .spell,
+[data-skin="glade"] #cls-feats .spell{border-top-color:rgba(255,255,255,.05);border-radius:6px}
+[data-skin="glade"] #spells .spell summary:hover,
+[data-skin="glade"] #cls-feats .spell summary:hover{background:rgba(255,255,255,.035)}
+[data-skin="glade"] #spells .spell[open],
+[data-skin="glade"] #cls-feats .spell[open]{border:1px solid rgba(236,202,120,.38);border-radius:14px 4px 14px 4px;background:linear-gradient(180deg,rgba(236,202,120,.075),rgba(255,255,255,.015))}
+[data-skin="glade"] #spells .spell.on,
+[data-skin="glade"] #cls-feats .spell.on{box-shadow:none}
+[data-skin="glade"] #spells .spell.on:not([open]) summary .nm,
+[data-skin="glade"] #cls-feats .spell.on:not([open]) summary .nm{color:#ecdfff}
+[data-skin="glade"] #spells .spell .nm,
+[data-skin="glade"] #cls-feats .spell .nm{font-size:.98rem}
+[data-skin="glade"] #spells .tb-ba,.sp-key .tb-ba,
+[data-skin="glade"] #cls-feats .tb-ba{color:var(--gold);border-color:rgba(236,202,120,.4)}[data-skin="glade"] #spells .tb-r,.sp-key .tb-r,[data-skin="glade"] #cls-feats .tb-r{color:#e89aa4;border-color:rgba(232,154,164,.4)}[data-skin="glade"] #spells .tb-rit,.sp-key .tb-rit,[data-skin="glade"] #cls-feats .tb-rit{color:#8fd18c;border-color:rgba(143,209,140,.35)}
 [data-skin="glade"] #spells .cc,.sp-key .cc{border-color:var(--lav);color:var(--lav)}
 [data-skin="glade"] #spells .st{color:#8fd18c}
 [data-skin="glade"] #spells .kv{color:#f3ecd8}[data-skin="glade"] #spells .kv i{color:var(--gold)}
 [data-skin="glade"] #spells .dm span{color:#f3ecd8}
-[data-skin="glade"] #spells .spell .tx{color:#d9d4c4}
+[data-skin="glade"] #spells .spell .tx,
+[data-skin="glade"] #cls-feats .spell .tx{color:#d9d4c4}
 .slotbtn{border:0;background:none;color:var(--muted);font-size:.72rem;text-decoration:underline;padding:0 2px}
 
 /* the active concentration spell */
@@ -1219,6 +1239,20 @@ span.fyb-mk{cursor:inherit}
 #attacks .fyb-row td{padding-top:0}
 #skills>.fyb{margin:2px 0 6px}
 @media (max-width:520px){.fyb-opts{grid-template-columns:1fr}}
+#cls-feats .spell summary{grid-template-columns:30px minmax(0,1fr) auto}
+#cls-feats .spell .nm{display:flex;flex-direction:column;white-space:normal}
+#cls-feats .cf-n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cls-feats .cf-e{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body);font-weight:400;letter-spacing:0;text-transform:none}
+#cls-feats .spell[open] .cf-e{white-space:normal}
+#cls-feats .kv{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#cls-feats .group-title{display:flex;align-items:center;gap:8px}
+#cls-feats .group-title small{font:400 .75rem var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+#cls-feats .group-title:first-child{margin-top:0}
+#cls-feats .field{margin:4px 0}
+.cf-src{margin:0}
+.cf-ren{margin-left:auto;order:3;background:none;border:0;padding:0 2px;font:600 .75rem var(--body);color:var(--accent);text-transform:none;letter-spacing:0;cursor:pointer}
+.cf-pips{display:inline-flex;gap:4px}.cf-pips i{width:10px;height:10px;border-radius:50%;border:1px solid var(--good);opacity:.55}.cf-pips i.on{background:var(--good);opacity:1}
+[data-skin="glade"] .cf-pips i.on{box-shadow:0 0 6px rgba(147,221,140,.5)}
 </style>
 </head>
 <body>
@@ -1540,15 +1574,16 @@ span.fyb-mk{cursor:inherit}
         <p class="fine" id="aoa-note" hidden>Armor of Agathys: a creature that hits you with a melee attack takes <span id="aoa-n">5</span> Cold damage while you have its temp HP.</p>
       </section>
       <section class="panel" id="p-atk">
-        <h2>Attacks</h2>
+        <h2>Weapons</h2>
         <div class="field" id="hex-row" hidden><label><input type="checkbox" id="hex-on" checked> Target is under Hex (+1d6 Necrotic)</label></div>
         <div class="tbl">
           <table>
-            <thead><tr><th>Attack</th><th>Hit</th><th>Damage</th></tr></thead>
+            <thead><tr><th>Weapon</th><th>Hit</th><th>Damage</th></tr></thead>
             <tbody id="attacks"></tbody>
           </table>
         </div>
-        <p class="fine">While you concentrate on Hex, its 1d6 Necrotic is added to attack damage (not to saving-throw spells). Untick the box above when attacking a creature that isn't cursed. A natural 20 on an attack makes the next damage roll for it a critical hit, with the dice doubled.</p>
+        <p class="fine" id="atk-spells"></p>
+        <p class="fine">While you concentrate on Hex, its 1d6 Necrotic is added to weapon damage. Untick the box above when attacking a creature that isn't cursed. A natural 20 on an attack makes the next damage roll for it a critical hit, with the dice doubled.</p>
         <details class="wpn-ed" id="wpn-ed"><summary>Edit weapons</summary>
           <p class="fine">Change a weapon when you find a better one. Magic bonus adds to both the attack and the damage roll; Finesse uses the better of Strength and Dexterity.</p>
           <div id="wpn-list" class="wpn-list"></div>
@@ -1556,14 +1591,8 @@ span.fyb-mk{cursor:inherit}
         </details>
       </section>
       <section class="panel">
-        <h2>Class &amp; features</h2>
-        <dl class="kv">
-          <dt>Skilled</dt><dd>Origin feat. Proficiency in Perception, Stealth, Thieves' Tools.</dd>
-          <dt>Pact Magic</dt><dd id="pm-txt">1 slot at 1st level. Two 1st-level spells prepared.</dd>
-          <dt>Weapons &amp; armor</dt><dd>Simple weapons, Light armor.</dd>
-          <dt>Saves</dt><dd>Wisdom, Charisma.</dd>
-        </dl>
-        <div id="cls-feats" class="cls-feats"></div>
+        <div class="panel-head"><h2>Class &amp; features</h2><span class="fine">Tap a feature for the full rules</span></div>
+        <div id="cls-feats"></div>
       </section>
       <section class="panel">
         <div class="panel-head"><h2>Equipment</h2><span class="fine">Edit a name or count in place</span></div>
@@ -1687,7 +1716,7 @@ span.fyb-mk{cursor:inherit}
 <script>
 (function(){
 const KEY='ash-sheet-v1';
-const APP_VERSION='2026-12-11.2';
+const APP_VERSION='2026-12-11.3';
 const AB=[['str','Strength'],['dex','Dexterity'],['con','Constitution'],['int','Intelligence'],['wis','Wisdom'],['cha','Charisma']];
 const SAVES=['wis','cha'];
 // Level. pv is a preview level that is never saved; lvl() is what every number on the sheet follows.
@@ -2125,8 +2154,10 @@ function renderWeapons(){
 $('wpn-add').onclick=()=>{S.weapons.push({n:'',die:'1d6',bonus:0,ab:'fin',type:'Piercing',note:''});save();renderWeapons();renderAttacks();const i=$('wpn-list').querySelector('.wpn:last-child .wn');if(i)i.focus()};
 function renderAttacks(){
   const fin=Math.max(mod('str'),mod('dex')),dc=8+PB+mod('cha');
-  const rows=spellList().filter(x=>!x.g&&x.lvl===0).map(atkRow).filter(Boolean)
-    .concat(S.weapons.map(weaponRow));
+  // spell attacks roll from Spellcasting; this panel is for weapons
+  const rows=S.weapons.map(weaponRow).filter(Boolean);
+  const spa=spellList().filter(x=>!x.g&&x.lvl===0&&atkRow(x)).map(x=>x.n);
+  $('atk-spells').textContent=spa.length?`Spell attacks (${spa.join(', ')}) roll from Spellcasting.`:'';
   const tb=$('attacks');tb.innerHTML='';
   rows.forEach(a=>{
     const tr=document.createElement('tr');
@@ -4759,49 +4790,77 @@ function renderAll(){renderNextLv();renderShape();renderGear();levelSync();rende
 const BEFORE_KEY=KEY+'-before-level';
 // Keep a copy of the whole sheet from just before a level change, as a safety net.
 function keepSafetyCopy(){try{localStorage.setItem(BEFORE_KEY,backupText())}catch(e){}}
+// One line per feature, grouped by where it comes from; open one for the full rules and its buttons.
+const CF_BADGE={'∞':'Always on','☾':'Comes back on a rest','A':'Action','BA':'Bonus Action','R':'Reaction'};
+const CF_PATRON={'Steps of the Fey':['BA','Free Misty Step, plus Refreshing or Taunting Step'],'Misty Escape':['R','Misty Step as a reaction when you take damage'],'Healing Light':['BA','A pool of d6s to heal at range'],'Dark One’s Blessing':['∞','Temp HP when you drop a foe']};
+const firstSentence=t=>(String(t||'').match(/^[^.]*\./)||[t||''])[0];
+let cfRename=false;
 function renderClassFeats(){
-  const w=$('cls-feats');w.innerHTML='';const L=lvl();
-  const sec=(title)=>{const d=document.createElement('div');d.className='cf-sec';const h=document.createElement('span');h.className='label';h.textContent=title;d.appendChild(h);w.appendChild(d);return d};
-  const item=(box,name,text)=>{const d=document.createElement('div');d.className='cf-item';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=name;d.querySelector('span').textContent=text;box.appendChild(d);return d};
+  const w=$('cls-feats');const open=new Set([...w.querySelectorAll('details[open]')].map(x=>x.dataset.n));w.innerHTML='';const L=lvl();
+  const grp=(t,sub)=>{const h=document.createElement('div');h.className='label group-title';h.innerHTML='<span></span><small></small>';h.firstChild.textContent=t;h.lastChild.textContent=sub||'';w.appendChild(h);return h};
+  const pips=(left,max)=>`<span class="cf-pips" title="${left} of ${max} left" aria-label="${left} of ${max} left">${Array.from({length:max},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</span>`;
+  const row=o=>{
+    const el=document.createElement('details');el.className='spell';el.dataset.n=o.n;if(open.has(o.n))el.open=true;
+    const tk={A:'a',BA:'ba',R:'r'}[o.b]||'rit';
+    el.innerHTML=`<summary><span class="tb tb-${tk}" title="${esc(CF_BADGE[o.b]||'')}">${esc(o.b)}</span><span class="nm"><span class="cf-n"></span><span class="cf-e"></span></span><span class="kv">${o.uses||''}</span></summary><div class="body"><p class="cf-src fine"></p><p class="tx"></p><div class="acts"></div></div>`;
+    el.querySelector('.cf-n').textContent=o.n;el.querySelector('.cf-e').textContent=o.e||'';
+    el.querySelector('.cf-src').textContent=o.src||'';el.querySelector('.tx').textContent=o.full||o.e||'';
+    const acts=el.querySelector('.acts');if(o.act)o.act(acts);if(!acts.children.length)acts.remove();if(!o.src)el.querySelector('.cf-src').remove();
+    w.appendChild(el);return el;
+  };
+  const btn=(box,label,fn,dis)=>{const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=label;b.disabled=!!dis;b.onclick=e=>{e.preventDefault();fn()};box.appendChild(b);return b};
+  // Warlock
+  grp('Warlock','level '+L);
+  const n=WL.slots(L),sl=ord(WL.slotLvl(L));
+  row({n:'Pact Magic',b:'☾',e:`${n} slot${n>1?'s':''}, ${sl} level, back on a short rest`,uses:pips(slotsLeft(),n),src:'Warlock · level 1',
+    full:`${n} spell slot${n>1?'s':''}, ${n>1?'all':''} ${sl} level. Every leveled spell you cast uses one at ${sl} level, and they all come back when you finish a short or long rest. You know ${WL.cantrips(L)} Warlock cantrips and prepare ${WL.prepared(L)} spells.`});
+  if(L>=2)row({n:'Magical Cunning',b:'☾',e:'1-minute rite: get half your pact slots back',uses:pips(S.mcUsed?0:1,1),src:'Warlock · level 2',
+    full:`Perform an esoteric rite for 1 minute to regain expended pact slots equal to half your maximum, rounded up (${Math.ceil(n/2)}). Once per long rest.`,
+    act:a=>btn(a,S.mcUsed?'Used until a long rest':S.slotsUsed<1?'No slots spent yet':'Do the rite',()=>$('mc-btn').onclick(),S.mcUsed||S.slotsUsed<1)});
+  row({n:'Proficiencies',b:'∞',e:'Simple weapons, light armor · Wis and Cha saves',src:'Warlock · level 1',full:'Armor: light. Weapons: simple. Saving throws: Wisdom and Charisma. Skills: Arcana and Intimidation.'});
   // invocations
-  const inv=sec(`Eldritch invocations · ${B().invocations.length} of ${INV_COUNT[L]}`);
-  B().invocations.forEach(n=>{
-    const d=item(inv,n,(INV_DETAIL[n]||{}).g||'');
-    if(n==='Fiendish Vigor'){const b=document.createElement('button');b.className='btn small';b.textContent='False Life: 12 temp HP';b.onclick=()=>{S.temp=Math.max(S.temp,12);if(S.aoa&&S.temp!==S.aoaHp)S.aoa=false;save();renderAll();toast('False Life','12 Temporary Hit Points, no slot (Fiendish Vigor)','+12')};d.appendChild(b)}
-  });
+  if(B().invocations.length){
+    grp('Eldritch invocations',`${B().invocations.length} of ${INV_COUNT[L]}`);
+    B().invocations.forEach(nm=>{
+      const det=INV_DETAIL[nm]||{},op=OPTS.find(o=>o[0]==='inv'&&o[1]===nm);
+      row({n:nm,b:'∞',e:op?op[3]:firstSentence(det.g),src:'Invocation'+(op&&op[2]?' · '+op[2].toLowerCase():''),full:(det.g||'')+(det.a?' For Ash: '+det.a:''),
+        act:nm==='Fiendish Vigor'?a=>btn(a,'False Life: 12 temp HP',()=>{S.temp=Math.max(S.temp,12);if(S.aoa&&S.temp!==S.aoaHp)S.aoa=false;save();renderAll();toast('False Life','12 Temporary Hit Points, no slot (Fiendish Vigor)','+12')}):null});
+    });
+  }
   // patron
   if(B().patron){
     const pt=PATRONS.find(x=>x.n===B().patron);
-    const box=sec(`Patron · ${patronLabel()}`+(L<3?' (from level 3)':''));
-    const nm=document.createElement('div');nm.className='field';nm.innerHTML='<label class="label" for="pat-name">Patron in your story</label><input id="pat-name" style="flex:1;min-width:0" placeholder="e.g. Baba Yaga">';
-    const ni=nm.querySelector('input');ni.value=S.patronName||'';ni.onchange=()=>{S.patronName=ni.value.trim();save();renderAll()};
-    const nf=document.createElement('p');nf.className='fine';nf.textContent=`Uses the ${B().patron} rules: features and patron spells below.`;
-    box.append(nm,nf);
+    const h=grp('Patron · '+patronLabel(),L<3?'from level 3':'');
+    const rb=document.createElement('button');rb.type='button';rb.className='cf-ren';rb.textContent=cfRename?'Done':'Rename';rb.onclick=()=>{cfRename=!cfRename;renderClassFeats()};h.appendChild(rb);
+    if(cfRename){
+      const nm=document.createElement('div');nm.className='field';nm.innerHTML='<label class="label" for="pat-name">Patron in your story</label><input id="pat-name" style="flex:1;min-width:0" placeholder="e.g. Baba Yaga">';
+      const ni=nm.querySelector('input');ni.value=S.patronName||'';ni.onchange=()=>{S.patronName=ni.value.trim();save();renderAll()};
+      const nf=document.createElement('p');nf.className='fine';nf.textContent=`Uses the ${B().patron} rules.`;w.append(nm,nf);
+    }
+    S.pt=S.pt||{};
     if(pt)pt.feats.filter(f=>f[0]<=L).forEach(([fl,name,text])=>{
-      const d=item(box,`${name} (Lv ${fl})`,text);
-      S.pt=S.pt||{};
-      const row=document.createElement('div');row.className='toolbar';
+      const meta=CF_PATRON[name]||['∞',firstSentence(text)],o={n:name,b:meta[0],e:meta[1],full:text,src:`${B().patron} · level ${fl}`};
       if(name==='Steps of the Fey'){
-        const max=Math.max(1,mod('cha')),left=max-(S.pt.steps||0);
-        const b=document.createElement('button');b.className='btn small';b.textContent=`Free Misty Step · ${left} of ${max} left`;b.disabled=left<1;
-        b.onclick=()=>{S.pt.steps=(S.pt.steps||0)+1;save();renderAll();toast('Steps of the Fey','Misty Step without a slot. Refreshing Step: an ally gains 1d10 temp HP. Taunting Step: creatures near where you left have Disadvantage on attacks against others.','✦')};
-        row.appendChild(b);
+        const max=Math.max(1,mod('cha')),left=Math.max(0,max-(S.pt.steps||0)),dc=8+PB+mod('cha');
+        o.uses=pips(left,max);
+        o.full=`Cast Misty Step without a slot ${max} times (your Charisma modifier) per long rest. Whenever you cast it, free or not, choose one: Refreshing Step (you or a creature you can see within 10 ft gains 1d10 temp HP) or Taunting Step (creatures within 5 ft of the space you left make a DC ${dc} Wis save or have Disadvantage on attacks against anyone but you until the start of your next turn).`;
+        o.act=a=>btn(a,`Free Misty Step · ${left} of ${max} left`,()=>{S.pt.steps=(S.pt.steps||0)+1;save();renderAll();toast('Steps of the Fey','Misty Step without a slot. Refreshing Step: you or an ally within 10 ft gains 1d10 temp HP. Taunting Step: creatures near where you left have Disadvantage on attacks against anyone but you.','✦')},left<1);
       }
       if(name==='Healing Light'){
-        const max=1+L,left=max-(S.pt.heal||0),cap=Math.min(left,Math.max(1,mod('cha')));
-        const lab=document.createElement('span');lab.className='fine';lab.textContent=`${left} of ${max} d6 left · spend:`;row.appendChild(lab);
-        for(let n=1;n<=cap;n++){const b=document.createElement('button');b.className='btn small';b.textContent=n+'d6';b.onclick=()=>{S.pt.heal=(S.pt.heal||0)+n;const r=[];for(let i=0;i<n;i++)r.push(d(6));save();renderAll();toast('Healing Light',`${n}d6 [${r.join(',')}]`,'+'+r.reduce((a,b)=>a+b,0))};row.appendChild(b)}
+        const max=1+L,left=max-(S.pt.heal||0),cap=Math.min(left,Math.max(1,mod('cha')));o.uses=`<span class="fine">${left}/${max} d6</span>`;
+        o.act=a=>{for(let k=1;k<=cap;k++)btn(a,k+'d6',()=>{S.pt.heal=(S.pt.heal||0)+k;const r=[];for(let i=0;i<k;i++)r.push(d(6));save();renderAll();toast('Healing Light',`${k}d6 [${r.join(',')}]`,'+'+r.reduce((x,y)=>x+y,0))})};
       }
-      if(name==='Dark One’s Blessing'){
-        const hp=Math.max(1,mod('cha')+L);
-        const b=document.createElement('button');b.className='btn small';b.textContent=`Gain ${hp} temp HP`;b.onclick=()=>{S.temp=Math.max(S.temp,hp);S.aoa=false;save();renderAll();toast('Dark One’s Blessing',`A foe dropped to 0 HP: ${hp} temp HP`,'+'+hp)};row.appendChild(b);
-      }
-      if(row.children.length)d.appendChild(row);
+      if(name==='Dark One’s Blessing'){const hp=Math.max(1,mod('cha')+L);o.act=a=>btn(a,`Gain ${hp} temp HP`,()=>{S.temp=Math.max(S.temp,hp);S.aoa=false;save();renderAll();toast('Dark One’s Blessing',`A foe dropped to 0 HP: ${hp} temp HP`,'+'+hp)})}
+      row(o);
     });
-  }else if(L>=3){item(sec('Patron'),'Not chosen yet','Pick one with Edit build.')}
+    if(L>=3&&patronSpells().length)row({n:'Patron spells',b:'∞',e:patronSpells().join(', '),src:B().patron+' · level 3',full:`${patronSpells().join(', ')}. Always prepared, and they don’t count against your ${WL.prepared(L)} prepared spells. They appear in Spellcasting once you can cast their level.`});
+  }else if(L>=3){grp('Patron');row({n:'Not chosen yet',b:'∞',e:'Pick one with Edit build'})}
   // feats from Ability Score Improvements
-  if(B().feats.length){const f=sec('Feats');B().feats.forEach(x=>item(f,x,''))}
-  // Magical Cunning sits with the pact slots
+  if(B().feats.length){grp('Feats');B().feats.forEach(x=>row({n:x,b:'∞',e:''}))}
+  grp('Background','Charlatan');
+  row({n:'Skilled',b:'∞',e:'Perception, Stealth, Thieves’ Tools',src:'Origin feat',full:'Origin feat. Proficiency in Perception, Stealth and Thieves’ Tools.'});
+  row({n:'Charlatan',b:'∞',e:'Deception, Sleight of Hand, Forgery Kit',src:'Background',full:'Proficiency in Deception, Sleight of Hand and the Forgery Kit.'});
+  // Magical Cunning also sits with the pact slots
   const mc=$('mc-btn');mc.hidden=L<2;
   mc.disabled=!!S.mcUsed||S.slotsUsed<1;
   mc.textContent=S.mcUsed?'Magical Cunning used':'Magical Cunning';
@@ -5495,7 +5554,6 @@ function renderLevel(){
   $('hdr-pat').textContent=B().patron&&L>=3?' · '+patronLabel():'';
   $('lvl-v').textContent=L;
   $('v-pb').textContent=sg(PB);$('v-pbl').textContent='Level '+L;
-  $('pm-txt').textContent=`${WL.slots(L)} slot${WL.slots(L)>1?'s':''} at ${ord(WL.slotLvl(L))} level, back on a Short Rest. ${WL.prepared(L)} spells prepared and ${WL.cantrips(L)} Warlock cantrips.`;
   const bar=$('pv-bar');bar.hidden=!pv;
   document.body.classList.toggle('previewing',!!pv);
   if(!pv)return;
@@ -5521,7 +5579,7 @@ function renderLevel(){
 $('lvl-btn').onclick=openHistory;
 (function(){
   const hints=[...document.querySelectorAll('#tab-sheet .panel-head > .fine:not([id])')];
-  ['#p-atk > p.fine','#fx-panel > p.fine','#p-port > p.fine'].forEach(q=>document.querySelectorAll(q).forEach(x=>hints.push(x)));
+  ['#p-atk > p.fine:not([id])','#fx-panel > p.fine','#p-port > p.fine'].forEach(q=>document.querySelectorAll(q).forEach(x=>hints.push(x)));
   const panels=new Set();
   hints.forEach(h=>{h.classList.add('hint');const pn=h.closest('.panel');if(pn)panels.add(pn)});
   panels.forEach(pn=>{
